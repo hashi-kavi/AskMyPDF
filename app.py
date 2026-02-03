@@ -13,8 +13,9 @@ from langchain_groq import ChatGroq
 st.set_page_config(page_title="Universal PDF Scholar", layout="wide")
 st.title("📚 Research Assistant: Chat with Any PDF")
 
+import os
 # Pro-Tip: Hide your API key using st.secrets or an environment variable in production
-GROQ_API_KEY = "REDACTED" 
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")  # or use st.secrets["GROQ_API_KEY"] if using Streamlit secrets
 
 
 # 2. FILE UPLOADER LOGIC
