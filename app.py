@@ -1,4 +1,5 @@
 import os
+from dotenv import load_dotenv
 import tempfile
 import streamlit as st 
 from langchain_classic.chains import RetrievalQA
@@ -13,10 +14,9 @@ from langchain_groq import ChatGroq
 st.set_page_config(page_title="Universal PDF Scholar", layout="wide")
 st.title("📚 Research Assistant: Chat with Any PDF")
 
-import os
-# Pro-Tip: Hide your API key using st.secrets or an environment variable in production
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")  # or use st.secrets["GROQ_API_KEY"] if using Streamlit secrets
 
+load_dotenv()
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
 # 2. FILE UPLOADER LOGIC
 
