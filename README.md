@@ -1,18 +1,22 @@
 # AskMyPDF
 
-AskMyPDF is a Streamlit-based application that allows you to query and interact with the contents of PDF documents using modern language models and vector search.
+
+AskMyPDF is a modern Streamlit-based app that lets you chat with any PDF using state-of-the-art language models and vector search. The UI features a persistent sidebar, chat history, and source tracking for a seamless research experience.
 
 ## Features
 - Upload and process PDF files
-- Split documents into manageable chunks
-- Embed and search content using vector databases
-- Ask questions and retrieve relevant answers from your PDFs
+- Chat with your PDF using natural language
+- See all previous questions and answers in the sidebar
+- View sources for every answer (with page references)
+- Clear chat and sources with one click
+- Modern, responsive UI with tabs and persistent sidebar
 
 ## Requirements
 - Python 3.8+
 - Streamlit
 - LangChain and related libraries
-- OpenAI API key (or compatible embedding provider)
+- Groq API key (for Llama-3.3-70b)
+- HuggingFace account (for embeddings)
 
 ## Setup
 1. Clone this repository:
@@ -30,12 +34,17 @@ AskMyPDF is a Streamlit-based application that allows you to query and interact 
    ```sh
    pip install -r requirements.txt
    ```
-4. Set your OpenAI API key as an environment variable:
+
+4. Set your Groq API key as an environment variable:
    ```sh
-   set OPENAI_API_KEY=your-api-key-here  # On Windows
-   export OPENAI_API_KEY=your-api-key-here  # On macOS/Linux
+   set GROQ_API_KEY=your-groq-api-key-here  # On Windows
+   export GROQ_API_KEY=your-groq-api-key-here  # On macOS/Linux
    ```
-5. Run the app:
+5. (Optional) For HuggingFace embeddings, login with:
+   ```sh
+   huggingface-cli login
+   ```
+6. Run the app:
    ```sh
    streamlit run app.py
    ```
@@ -43,6 +52,12 @@ AskMyPDF is a Streamlit-based application that allows you to query and interact 
 ## Usage
 - Upload your PDF file using the Streamlit interface.
 - Ask questions about the content and get instant answers.
+- View sources for every answer in the "Sources" tab.
+- Clear chat and sources from the sidebar at any time.
+
+
+## Screenshots
+![UI Screenshot](assets/image.png)
 
 ## License
 MIT License
@@ -50,4 +65,5 @@ MIT License
 ## Credits
 - [LangChain](https://github.com/langchain-ai/langchain)
 - [Streamlit](https://streamlit.io/)
-- [OpenAI](https://openai.com/)
+- [Groq](https://groq.com/)
+- [HuggingFace](https://huggingface.co/)
